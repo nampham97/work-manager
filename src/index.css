@@ -1,0 +1,79 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-deep-charcoal text-white/90 font-sans antialiased;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    margin: 0;
+    min-height: 100vh;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply backdrop-blur-xl bg-white/5 border border-white/10 rounded-xl;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+  }
+  
+  .glass-card-hover {
+    @apply glass-card transition-all duration-300;
+  }
+  
+  .glass-card-hover:hover {
+    @apply bg-white/10 border-white/20;
+  }
+  
+  .glow-teal {
+    box-shadow: 0 0 20px rgba(0, 194, 203, 0.3);
+  }
+  
+  .glow-orange {
+    box-shadow: 0 0 20px rgba(255, 95, 61, 0.3);
+  }
+  
+  .glow-gold {
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+  }
+  
+  .text-gradient-teal {
+    @apply bg-gradient-to-r from-electric-teal to-cyan-400 bg-clip-text text-transparent;
+  }
+  
+  .text-gradient-orange {
+    @apply bg-gradient-to-r from-sunset-orange to-orange-400 bg-clip-text text-transparent;
+  }
+}
+
+@layer utilities {
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  
+  .focus-mode {
+    /* Additional styles for focus mode if needed */
+  }
+  
+  @keyframes completion-glow {
+    0% {
+      box-shadow: 0 0 0 0 rgba(0, 194, 203, 0.7);
+    }
+    50% {
+      box-shadow: 0 0 20px 10px rgba(0, 194, 203, 0.3);
+    }
+    100% {
+      box-shadow: 0 0 0 0 rgba(0, 194, 203, 0);
+    }
+  }
+  
+  .completion-animation {
+    animation: completion-glow 0.6s ease-out;
+  }
+}
